@@ -1,21 +1,127 @@
 # Portel
-Portel is an AI chatbot that is built off GPT-3 and saves message data to use later
 
-1. Create your OpenAI account and get your [OpenAI key] (https://openai.com/api/)
+> Your second mind: a friendly AI chatbot that remembers the whole conversation and tags the mood of every message.
 
-2. Clone the repository:
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-web_app-000000?style=flat&logo=flask&logoColor=white) ![OpenAI](https://img.shields.io/badge/OpenAI-GPT--3-412991?style=flat&logo=openai&logoColor=white) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat)
 
-```
-git clone https://github.com/Gitmaster511/PHS-chatbot
+![Project cover](docs/images/cover.png)
 
-```
+## About
 
-3. Open the openaiapikey.txt and add your key
+Built by a team of four at **HackPHS 2022** (November 5, 2022), where it won the **Best Domain Name** special prize from Domain.com. Portel is a chatbot meant to feel like a kind, supportive friend. It keeps the full conversation in a running transcript so every reply has context, and it asks the model to label the mood of each message (happy, sad, angry, calm, worried, scared, or neutral) and saves those labels for later.
 
-4. install dependencies
+## Features
 
-   ```
-   pip3 install -r requirements.txt
-   ```
+- Chats in a browser window through a small Flask server and a jQuery front end.
+- Replies as a friendly, sympathetic persona using OpenAI's GPT-3 (`text-davinci-002`).
+- Remembers the conversation by appending every turn to `prompt.txt` and sending the whole transcript with each request.
+- Labels the mood of every user message and appends it to `emotions.txt`.
+- Logs each prompt and reply to a timestamped file in `gpt3_logs/`.
 
-5. run app.py
+## Gallery
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Portel chat page with a greeting from the bot and a message box" /><br /><sub>The chat page, running locally</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Diagram of a message going from the browser to Flask, then to two OpenAI calls and local files" /><br /><sub>How one message flows through the app</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Code from app.py that builds the running conversation transcript" /><br /><sub>Conversation memory as a running transcript</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Code from app.py that classifies the mood of a message" /><br /><sub>Mood labeling for every message</sub></td>
+  </tr>
+</table>
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, jQuery |
+| Backend | Python, Flask |
+| AI | OpenAI Completions API (`text-davinci-002`) |
+| Storage | Plain text files (`prompt.txt`, `emotions.txt`, `gpt3_logs/`) |
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.8+
+- An OpenAI API key
+
+### Installation
+
+~~~bash
+git clone https://github.com/alaapjoshi/Portel.git
+cd Portel
+python3 -m venv .venv
+source .venv/bin/activate
+pip install flask "openai==0.28"
+mkdir gpt3_logs
+~~~
+
+The code uses the pre-1.0 OpenAI Python library (`openai.Completion`), so install `openai==0.28`. `requirements.txt` lists `openai` without a version, which installs 1.x and fails on the first message. The `gpt3_logs/` folder must exist before chatting, because every reply is logged there.
+
+Add your key: open `openaiapikey.txt`, replace the placeholder line with your key (no quotation marks), and do not commit that change.
+
+### Usage
+
+~~~bash
+python app.py
+~~~
+
+Open http://127.0.0.1:5000, type a message, and press Enter. Portel's reply appears under your message. After a few turns, `prompt.txt` holds the full transcript and `emotions.txt` holds one mood label per message. Restarting the server resets `prompt.txt` to the starting persona.
+
+## Project Structure
+
+~~~text
+Portel/
+  app.py             # Flask server: chat route, OpenAI calls, file memory
+  templates/         # index.html, the chat page
+  pages/             # static About and Info pages listing the team
+  images/            # logo and favicon
+  prompt.txt         # running conversation transcript (reset on start)
+  emotions.txt       # mood label for each message
+  openaiapikey.txt   # placeholder for your OpenAI key
+  info.txt           # hackathon notes
+  docs/images/       # README cover and gallery images
+~~~
+
+## How It Works
+
+~~~mermaid
+flowchart LR
+  User((User)) --> Page[Chat page<br/>jQuery]
+  Page -->|GET /get?msg=| Flask[Flask app.py]
+  Flask -->|classify mood| Mood[OpenAI<br/>text-davinci-002]
+  Mood -->|label| Emotions[(emotions.txt)]
+  Flask -->|append turn| Transcript[(prompt.txt)]
+  Transcript -->|full transcript| Reply[OpenAI<br/>text-davinci-002]
+  Reply -->|reply| Flask
+  Reply --> Logs[(gpt3_logs/)]
+  Flask -->|reply text| Page
+~~~
+
+When the server starts, it writes a short persona prompt to `prompt.txt` ("You are a friend. You are helpful, friendly, kind, sympathetic, and human."). Each message from the page goes to `/get`. The server first sends the message to the model with a classification prompt and appends the mood label to `emotions.txt`. It then appends the message to the transcript, sends the entire transcript to the model as a completion prompt, appends the reply, and returns it to the page.
+
+## Known Limitations
+
+- Built in 2022 on the GPT-3 Completions API. OpenAI has retired `text-davinci-002`, so the chat no longer gets replies even with a valid key until the code is moved to a current model.
+- The transcript lives in one shared file, so all users share one conversation and it grows until the server restarts.
+- The About and Info pages are static and link to the team's original Replit deployment, which is not served by the Flask app.
+
+## Future Improvements
+
+- Move to the Chat Completions API with a current model and pin dependency versions in `requirements.txt`.
+- Read the API key from an `OPENAI_API_KEY` environment variable instead of `openaiapikey.txt`.
+- Keep a separate conversation per user session and trim old turns to fit the model's context.
+- Show the saved mood labels as a simple mood history.
+
+## Author
+
+**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+[GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
+
+**Contributors:** Harish Anand, Adi Kalavala, and Sid Kumar (team members listed on the project's About page). TODO(Alaap): confirm names, add GitHub links, and note which parts you built.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
