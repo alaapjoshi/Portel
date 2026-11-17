@@ -10,6 +10,8 @@
 
 Built by a team of four at **HackPHS 2022** (November 5, 2022), where it won the **Best Domain Name** special prize from Domain.com. Portel is a chatbot meant to feel like a kind, supportive friend. It keeps the full conversation in a running transcript so every reply has context, and it asks the model to label the mood of each message (happy, sad, angry, calm, worried, scared, or neutral) and saves those labels for later.
 
+[Devpost submission](https://devpost.com/software/portel-g5l0pi) | [Demo video](https://www.youtube.com/watch?v=nXT3Mnyrejg)
+
 ## Features
 
 - Chats in a browser window through a small Flask server and a jQuery front end.
@@ -28,6 +30,10 @@ Built by a team of four at **HackPHS 2022** (November 5, 2022), where it won the
   <tr>
     <td width="50%"><img src="docs/images/gallery-3.png" alt="Code from app.py that builds the running conversation transcript" /><br /><sub>Conversation memory as a running transcript</sub></td>
     <td width="50%"><img src="docs/images/gallery-4.png" alt="Code from app.py that classifies the mood of a message" /><br /><sub>Mood labeling for every message</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/gallery-5.png" alt="Portel chat page on a pink gradient, screenshot from the Devpost submission" /><br /><sub>The chat page as submitted at HackPHS 2022</sub></td>
+    <td width="50%"><img src="docs/images/gallery-6.png" alt="Portel chat page with a dark chat card, screenshot from the Devpost submission" /><br /><sub>Dark theme shown in the Devpost submission (not in this repo's code)</sub></td>
   </tr>
 </table>
 
@@ -106,6 +112,7 @@ When the server starts, it writes a short persona prompt to `prompt.txt` ("You a
 
 - Built in 2022 on the GPT-3 Completions API. OpenAI has retired `text-davinci-002`, so the chat no longer gets replies even with a valid key until the code is moved to a current model.
 - The transcript lives in one shared file, so all users share one conversation and it grows until the server restarts.
+- The Devpost submission shows a dark theme for the chat page. That version of the page is not in this repo.
 - The About and Info pages are static and link to the team's original Replit deployment, which is not served by the Flask app.
 
 ## Future Improvements
@@ -120,7 +127,7 @@ When the server starts, it writes a short persona prompt to `prompt.txt` ("You a
 **Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
-**Contributors:** Harish Anand, Adi Kalavala, and Sid Kumar (team members listed on the project's About page). TODO(Alaap): confirm names, add GitHub links, and note which parts you built.
+**Contributors:** Aditya Kalavala, Harish Anand, and Siddharth Kumar. Alaap is listed on Devpost as Fullstack / ML Dev. TODO(Alaap): add teammates' GitHub links and note which parts you built.
 
 ## License
 
