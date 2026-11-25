@@ -129,7 +129,7 @@ When the server starts, it writes a short persona prompt to `prompt.txt` ("You a
 **Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
-**Contributors:** Aditya Kalavala, Harish Anand, and Siddharth Kumar. Alaap is listed on Devpost as Fullstack / ML Dev. TODO(Alaap): add teammates' GitHub links and note which parts you built.
+**Contributors:** Aditya Kalavala, Harish Anand, and Siddharth Kumar. Alaap is listed on Devpost as Fullstack / ML Dev.
 
 ## License
 
