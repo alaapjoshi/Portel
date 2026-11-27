@@ -86,6 +86,7 @@ Portel/
   templates/         # index.html, the chat page
   pages/             # static About and Info pages listing the team
   images/            # logo and favicon
+  requirements.txt   # Python dependencies (unpinned, see Installation)
   prompt.txt         # running conversation transcript (reset on start)
   emotions.txt       # mood label for each user message
   openaiapikey.txt   # placeholder for your OpenAI key
