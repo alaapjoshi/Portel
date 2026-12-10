@@ -1,18 +1,5 @@
-<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0}body{width:1600px;height:1000px;background:#0F172A;color:#F8FAFC;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-.muted{color:#94A3B8}.chip{display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid #38BDF8;color:#38BDF8;font-weight:600;font-size:22px;margin:0 10px 10px 0}
-.card{background:#1E293B;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-img.shot{display:block;border-radius:0 0 10px 10px}
-.bar{display:flex;gap:8px;padding:16px 20px;align-items:center}.bar i{width:12px;height:12px;border-radius:50%;background:#475569;display:block}
-.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-.node{background:#1E293B;border:2px solid #334155;border-radius:16px;padding:22px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.node b{display:block;font-size:26px;margin-bottom:6px}.node span{color:#94A3B8;font-size:20px}
-.acc{color:#38BDF8}
-</style></head><body>
-<div style="padding:56px 64px 0;text-align:center"><div style="font-size:52px;font-weight:800">A mood label for every message</div>
-<div class="muted" style="font-size:26px;margin-top:10px">Before replying, Portel asks the model to classify the message and saves the label to emotions.txt.</div></div>
-<div style="display:flex;justify-content:center;margin-top:96px"><div class="card" style="width:1300px;padding:0 0 44px"><div class="bar"><i></i><i></i><i></i><span class="muted mono" style="margin-left:14px;font-size:16px">app.py</span></div>
-<pre class="mono" style="font-size:28px;line-height:1.6;padding:28px 52px 0;color:#F8FAFC;white-space:pre-wrap">def get_sentiment(p):
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="glass.css"><style>body{width:1600px;height:1000px;}</style></head><body><div class="page"><div class="hd"><h1>A mood label for every message</h1><p class="muted">Before replying, Portel asks the model to classify the message and saves the label to emotions.txt.</p></div><div class="stage"><div class="glass term" style="width:1300px"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">app.py</span></div>
+<pre style="font-size:28px;white-space:pre-wrap">def get_sentiment(p):
     res = openai.Completion.create(
         model=<span class="acc">"text-davinci-002"</span>,
         prompt=<span class="acc">"Decide whether a Tweet's sentiment is happy, sad,
@@ -20,4 +7,4 @@ img.shot{display:block;border-radius:0 0 10px 10px}
           <span class="acc">"\nTweet: "</span> + f<span class="acc">"{p}\nSentiment: "</span>,
         temperature=0.5, ...)
     text = res[<span class="acc">'choices'</span>][0][<span class="acc">'text'</span>].strip()
-    append_file(<span class="acc">'emotions.txt'</span>, text + <span class="acc">"\n"</span>)</pre></div></div></body></html>
+    append_file(<span class="acc">'emotions.txt'</span>, text + <span class="acc">"\n"</span>)</pre></div></div></div></body></html>

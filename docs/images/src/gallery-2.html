@@ -1,30 +1,17 @@
-<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0}body{width:1600px;height:1000px;background:#0F172A;color:#F8FAFC;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-.muted{color:#94A3B8}.chip{display:inline-block;padding:10px 20px;border-radius:999px;border:2px solid #38BDF8;color:#38BDF8;font-weight:600;font-size:22px;margin:0 10px 10px 0}
-.card{background:#1E293B;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-img.shot{display:block;border-radius:0 0 10px 10px}
-.bar{display:flex;gap:8px;padding:16px 20px;align-items:center}.bar i{width:12px;height:12px;border-radius:50%;background:#475569;display:block}
-.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
-.node{background:#1E293B;border:2px solid #334155;border-radius:16px;padding:22px 26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.node b{display:block;font-size:26px;margin-bottom:6px}.node span{color:#94A3B8;font-size:20px}
-.acc{color:#38BDF8}
-</style></head><body>
-<div style="padding:56px 64px 0;text-align:center"><div style="font-size:52px;font-weight:800">How one message flows</div>
-<div class="muted" style="font-size:26px;margin-top:10px">Every message makes two OpenAI calls: one to label its mood, one to write the reply.</div></div>
-<div style="position:relative;width:1472px;height:700px;margin:56px auto 0">
-<svg width="1472" height="700" style="position:absolute;left:0;top:0" fill="none" stroke="#38BDF8" stroke-width="3">
-<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8" stroke="none"/></marker></defs>
-<path d="M300 350 H 420" marker-end="url(#a)"/>
-<path d="M740 300 C 800 300, 800 130, 900 130" marker-end="url(#a)"/>
-<path d="M740 400 C 800 400, 800 570, 900 570" marker-end="url(#a)"/>
-<path d="M1180 172 V 248" marker-end="url(#a)"/>
-<path d="M1180 528 V 452" marker-end="url(#a)"/>
-<path d="M580 440 V 600 H 210 V 420" marker-end="url(#a)" stroke-dasharray="8 8"/>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="glass.css"><style>body{width:1600px;height:1000px;}.box{position:absolute}.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}</style></head><body><div class="page"><div class="hd"><h1>How one message flows</h1><p class="muted">Every message makes two OpenAI calls: one to label its mood, one to write the reply.</p></div><div class="stage"><div style="position:relative;width:1472px;height:690px">
+<svg width="1472" height="690" style="position:absolute;left:0;top:0" fill="none" stroke="#7DE3FF" stroke-width="3">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7DE3FF" stroke="none"/></marker></defs>
+<path d="M300 330 H 420" marker-end="url(#a)"/>
+<path d="M740 290 C 800 290, 800 120, 900 120" marker-end="url(#a)"/>
+<path d="M740 380 C 800 380, 800 550, 900 550" marker-end="url(#a)"/>
+<path d="M1180 190 V 230" marker-end="url(#a)"/>
+<path d="M1180 510 V 450" marker-end="url(#a)"/>
+<path d="M580 420 V 650 H 150 V 400" marker-end="url(#a)" stroke-dasharray="8 8"/>
 </svg>
-<div class="node" style="position:absolute;left:0;top:280px;width:300px"><b>Browser</b><span>jQuery sends the text to <span class="mono acc">/get?msg=</span></span></div>
-<div class="node" style="position:absolute;left:420px;top:260px;width:320px;border-color:#38BDF8"><b>Flask server</b><span>app.py appends the message to the running transcript</span></div>
-<div class="node" style="position:absolute;left:900px;top:40px;width:560px"><b>Mood check</b><span>text-davinci-002 labels it happy, sad, angry, calm, worried, scared, or neutral</span></div>
-<div class="node" style="position:absolute;left:900px;top:250px;width:560px;height:200px;display:flex;gap:24px;align-items:center"><div><b>Local files</b><span><span class="mono acc">emotions.txt</span> mood labels<br><span class="mono acc">prompt.txt</span> full transcript<br><span class="mono acc">gpt3_logs/</span> each prompt + reply</span></div></div>
-<div class="node" style="position:absolute;left:900px;top:530px;width:560px"><b>Reply</b><span>text-davinci-002 continues the whole transcript as Portel</span></div>
-<div class="muted" style="position:absolute;left:250px;top:610px;font-size:20px">reply returned to the page</div>
-</div></body></html>
+<div class="glass box" style="left:0;top:250px;width:300px"><h3>Browser</h3><p>jQuery sends the text to <span class="mono acc">/get?msg=</span></p></div>
+<div class="glass box a" style="left:420px;top:240px;width:320px"><h3>Flask server</h3><p>app.py appends the message to the running transcript</p></div>
+<div class="glass box" style="left:900px;top:20px;width:560px"><h3>Mood check</h3><p>text-davinci-002 labels it happy, sad, angry, calm, worried, scared, or neutral</p></div>
+<div class="glass box" style="left:900px;top:230px;width:560px;height:220px"><h3>Local files</h3><p><span class="mono acc">emotions.txt</span> mood labels<br><span class="mono acc">prompt.txt</span> full transcript<br><span class="mono acc">gpt3_logs/</span> each prompt + reply</p></div>
+<div class="glass box" style="left:900px;top:510px;width:560px"><h3>Reply</h3><p>text-davinci-002 continues the whole transcript as Portel</p></div>
+<div class="muted" style="position:absolute;left:190px;top:656px;font-size:20px">reply returned to the page</div>
+</div></div></div></body></html>

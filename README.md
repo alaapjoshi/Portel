@@ -8,7 +8,7 @@
 
 ## About
 
-Alaap Joshi built Portel at **hackPHS 2022**, where it won **Best Domain Name** for secondmind.tech. Portel was designed for informal conversations with a chatbot that remembers earlier turns. It saves the transcript and asks the model to classify each incoming message separately. The chat page can run locally, but replies and mood labels depend on the retired `text-davinci-002` model.
+Portel was built at **hackPHS 2022**, where it won **Best Domain Name** for secondmind.tech. Portel was designed for informal conversations with a chatbot that remembers earlier turns. It saves the transcript and asks the model to classify each incoming message separately. The chat page can run locally, but replies and mood labels depend on the retired `text-davinci-002` model.
 
 [Devpost submission](https://devpost.com/software/portel-g5l0pi) | [Demo video](https://www.youtube.com/watch?v=nXT3Mnyrejg)
 
@@ -24,12 +24,16 @@ Alaap Joshi built Portel at **hackPHS 2022**, where it won **Best Domain Name** 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="Portel chat page with a greeting and a message field" /><br /><sub>The local chat page</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Diagram of a message passing from the browser through Flask to separate mood and reply calls" /><br /><sub>How Flask handles one message</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Portel chat page with a gradient background, a greeting bubble, and a message field" /><br /><sub>The local chat page with the greeting and message field</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Diagram of a message going from the browser to the Flask server, then to a mood call, a reply call, and local files" /><br /><sub>How one message moves through Flask, two model calls, and the local files</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="Python code that reads and updates the conversation transcript" /><br /><sub>Conversation history in a text file</sub></td>
-    <td width="50%"><img src="docs/images/gallery-4.png" alt="Python code that prompts the model to classify a message's mood" /><br /><sub>The mood classification prompt</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Python code that seeds prompt.txt and appends each turn to it" /><br /><sub>The transcript in prompt.txt, seeded at startup and appended on every message</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Python code for get_sentiment that classifies a message and appends the label to emotions.txt" /><br /><sub>The mood classification call that writes to emotions.txt</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/gallery-5.png" alt="Portel chat page with a pink gradient background from the hackPHS 2022 demo" /><br /><sub>Screenshot from the Devpost submission, pink theme</sub></td>
+    <td width="50%"><img src="docs/images/gallery-6.png" alt="Portel chat page with a dark card on a dark pink background" /><br /><sub>Screenshot from the Devpost submission, dark theme (not in this repo's code)</sub></td>
   </tr>
 </table>
 
@@ -65,7 +69,7 @@ python -m pip install -r requirements.txt
 python app.py
 ~~~
 
-Open `http://127.0.0.1:5000` to see Portel's greeting and message field. This setup previews the chat page. Generating replies and mood labels requires migrating the legacy `openai.Completion` calls to a supported API and model. The server resets `prompt.txt` when it starts.
+Open `http://127.0.0.1:5000` to see Portel's greeting and message field. This setup previews the chat page. Generating replies and mood labels requires migrating the legacy `openai.Completion` calls to a supported API and model. `app.py` reads the OpenAI key from `openaiapikey.txt` at startup, and the server resets `prompt.txt` when it starts.
 
 ## Project Structure
 
@@ -76,9 +80,11 @@ Portel/
   pages/             # original static About and Info pages
   images/            # logos and favicon
   prompt.txt         # shared conversation transcript
+  openaiapikey.txt   # OpenAI key, read by app.py at startup
   emotions.txt       # mood classification output
   requirements.txt   # Flask and OpenAI Python dependencies
   info.txt           # hackathon notes
+  LICENSE            # MIT license
   docs/images/       # cover, screenshots, and diagrams
 ~~~
 
